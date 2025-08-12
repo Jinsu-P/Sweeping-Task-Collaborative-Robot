@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Human-like Sweeping Task — 공식 홈페이지</title>
+  <meta name="description" content="Human-like Sweeping Task: 한 줄 소개를 여기에 적어주세요." />
+  <meta name="keywords" content="프로젝트, 오픈소스, 스타트업, 앱, 서비스" />
+  <meta name="theme-color" content="#111827" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Human-like Sweeping Task — 공식 홈페이지" />
+  <meta property="og:description" content="프로젝트 한 줄 소개" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (원하면 교체) -->
+  <link rel="icon" href="/favicon.ico" />
+
+  <style>
+    /* --------- 기본 스타일 / 색상 --------- */
+    :root {
+      --bg: #0b1020;         /* 배경 */
+      --bg-soft: #11162a;    /* 카드 배경 */
+      --text: #e5e7eb;       /* 본문 텍스트 */
+      --muted: #9ca3af;      /* 보조 텍스트 */
+      --brand: #7c3aed;      /* 포인트 컬러 */
+      --brand-2: #06b6d4;    /* 보조 포인트 */
+      --ring: rgba(124, 58, 237, .35);
+      --border: #20263d;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --container: 1100px;
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", sans-serif;
+      color: var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(124,58,237,.25), transparent 60%),
+                radial-gradient(1000px 600px at 10% -20%, rgba(6,182,212,.2), transparent 60%), var(--bg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.1rem; border-radius: 999px; border: 1px solid var(--border); background: linear-gradient(180deg, #1b2140, #121732);
+      color: #fff; font-weight: 600; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(124, 58, 237, .35); }
+    .btn--ghost { background: transparent; border-color: #2a3050; color: #e2e8f0; }
+
+    /* --------- 헤더 --------- */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(11,16,32,.9), rgba(11,16,32,.6)); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: .2px; }
+    .brand-badge { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    .nav-links { display: none; gap: 1rem; color: var(--muted); font-weight: 600; }
+    .nav-actions { display: none; gap: .6rem; }
+    .nav a:hover { color: #fff; }
+    .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: #121732; color: #e5e7eb; }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .nav-actions { display: flex; }
+      .nav-toggle { display: none; }
+    }
+
+    /* --------- 히어로 --------- */
+    .hero { padding: 72px 0 36px; }
+    .hero-inner { display: grid; gap: 28px; align-items: center; }
+    .kicker { display: inline-flex; gap: .5rem; align-items: center; padding: 6px 10px; border-radius: 999px; border: 1px solid #2c3354; color: #cbd5e1; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .title { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; margin: 10px 0; font-weight: 900; }
+    .subtitle { color: #cbd5e1; font-size: clamp(16px, 2.5vw, 20px); max-width: 60ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 18px; }
+
+    /* --------- 섹션 공통 --------- */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; gap: 12px; }
+    .section-title { font-size: 28px; margin: 0; }
+    .section-desc { color: var(--muted); max-width: 60ch; }
+
+    /* --------- 기능 --------- */
+    .features { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 700px) { .features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .card { background: linear-gradient(180deg, #101632, #0e142d); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .card h3 { margin: 6px 0 4px; font-size: 18px; }
+    .card p { color: #cdd2e0; margin: 0; }
+    .icon { width: 28px; height: 28px; border-radius: 8px; display: inline-grid; place-items: center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+
+    /* --------- 스크린샷(플레이스홀더) --------- */
+    .shots { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 750px) { .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .shot { position: relative; height: 200px; border-radius: var(--radius); border: 1px solid var(--border); background: conic-gradient(from 180deg, #141b39, #0f1533, #141b39); box-shadow: var(--shadow); }
+    .shot::after { content: "이미지 자리"; position: absolute; inset: 0; display: grid; place-items: center; color: #9aa3bf; font-weight: 700; letter-spacing: .08em; }
+
+    /* --------- 로드맵 --------- */
+    .timeline { display: grid; gap: 12px; }
+    .timeline-item { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; margin-top: 6px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 4px rgba(124,58,237,.15); }
+    .stage { font-weight: 700; }
+    .when { color: var(--muted); font-size: 14px; }
+
+    /* --------- 팀 --------- */
+    .team { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
+    @media (min-width: 700px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .member { display: grid; gap: 10px; padding: 16px; border-radius: var(--radius); border: 1px solid var(--border); background: linear-gradient(180deg, #101632, #0e142d); }
+    .avatar { width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(135deg, #2c3354, #1d2242); display: grid; place-items: center; font-weight: 800; color: #cbd5e1; }
+
+    /* --------- FAQ --------- */
+    details { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; background: #0f1531; }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: #cdd2e0; }
+
+    /* --------- 푸터 --------- */
+    footer { padding: 44px 0; border-top: 1px solid var(--border); color: var(--muted); }
+    .foot { display: grid; gap: 10px; align-items: center; justify-items: center; text-align: center; }
+
+    /* --------- 유틸 --------- */
+    .row { display: flex; align-items: center; gap: .6rem; }
+    .spacer { height: 8px; }
+    .hide { display:none; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="hide">본문으로 건너뛰기</a>
+  
+  <!-- 헤더 -->
+  <header>
+    <nav class="container nav" aria-label="주요">
+      <a class="brand" href="#home" aria-label="홈">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span>Human-like Sweeping Task</span>
+      </a>
+      <div class="nav-links" role="navigation">
+        <a href="#about">소개</a>
+        <a href="#features">기능</a>
+        <a href="#screens">스크린샷</a>
+        <a href="#roadmap">로드맵</a>
+        <a href="#team">팀</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">문의</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn--ghost" href="https://github.com/your-username/human-like-sweeping-task" target="_blank" rel="noreferrer">GitHub</a>
+        <button id="themeToggle" class="btn btn--ghost" aria-pressed="false" aria-label="테마 전환">🌓</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기">☰</button>
+    </nav>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobileNav" class="container hide" role="navigation" aria-label="모바일 메뉴">
+      <div style="display:grid; gap:10px; padding: 10px 0 16px;">
+        <a href="#about">소개</a>
+        <a href="#features">기능</a>
+        <a href="#screens">스크린샷</a>
+        <a href="#roadmap">로드맵</a>
+        <a href="#team">팀</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 히어로 -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <span class="kicker">v1.0 · 오픈소스 · MIT</span>
+        <h1 class="title">당신의 아이디어를 실현하는 <br/>Human-like Sweeping Task</h1>
+        <p class="subtitle">한 문장으로 기능/가치를 설명하세요. 예: “팀이 더 빠르게 협업하고 출시하도록 돕는 경량화 도구입니다.”</p>
+        <div class="cta">
+          <a class="btn" href="#features">지금 살펴보기</a>
+          <a class="btn btn--ghost" href="https://docs.example.com" target="_blank" rel="noreferrer">문서</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 소개 -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">소개</h2>
+          <p class="section-desc">프로젝트의 배경, 문제 정의, 핵심 가치 제안을 간단히 설명하세요. 스토리나 성과(숫자)가 있으면 더욱 좋아요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기능 -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">핵심 기능</h2>
+          <p class="section-desc">사용자가 바로 이해할 수 있도록 5~6개로 요약해보세요.</p>
+        </div>
+        <div class="features">
+          <article class="card">
+            <span class="icon" aria-hidden="true">⚡</span>
+            <h3>빠른 시작</h3>
+            <p>설치 없이 브라우저에서 바로 데모를 체험할 수 있어요.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">🧩</span>
+            <h3>모듈식 설계</h3>
+            <p>필요한 부분만 가져다 쓰는 가벼운 구조.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">🔒</span>
+            <h3>보안 우선</h3>
+            <p>기본 제공되는 안전한 기본값과 가이드.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">🌐</span>
+            <h3>다국어 지원</h3>
+            <p>i18n 준비 완료. 번역 파일만 채우면 됩니다.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">📈</span>
+            <h3>확장성</h3>
+            <p>성장하는 트래픽에도 안정적으로 대응.</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">🛠️</span>
+            <h3>풍부한 API</h3>
+            <p>문서화된 REST/GraphQL API 제공.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 스크린샷 -->
+    <section id="screens">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">스크린샷 & 데모</h2>
+          <p class="section-desc">이미지 파일을 /public 폴더에 두고 링크를 교체하세요.</p>
+        </div>
+        <div class="shots">
+          <div class="shot" aria-label="스크린샷 1"></div>
+          <div class="shot" aria-label="스크린샷 2"></div>
+          <div class="shot" aria-label="스크린샷 3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 로드맵 -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">로드맵</h2>
+          <p class="section-desc">분기/월 단위 주요 마일스톤을 공유하세요.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <div class="stage">알파 출시</div>
+              <div class="when">2025 Q3</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <div class="stage">오픈 베타</div>
+              <div class="when">2025 Q4</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <div class="stage">v1.0 정식</div>
+              <div class="when">2026 Q1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 팀 -->
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">팀</h2>
+          <p class="section-desc">핵심 멤버를 소개하세요.</p>
+        </div>
+        <div class="team">
+          <div class="member">
+            <div class="row">
+              <div class="avatar">A</div>
+              <div>
+                <strong>이름 A</strong>
+                <div class="muted">역할 · 링크</div>
+              </div>
+            </div>
+            <p>간단한 소개 문구.</p>
+          </div>
+          <div class="member">
+            <div class="row">
+              <div class="avatar">B</div>
+              <div>
+                <strong>이름 B</strong>
+                <div class="muted">역할 · 링크</div>
+              </div>
+            </div>
+            <p>간단한 소개 문구.</p>
+          </div>
+          <div class="member">
+            <div class="row">
+              <div class="avatar">C</div>
+              <div>
+                <strong>이름 C</strong>
+                <div class="muted">역할 · 링크</div>
+              </div>
+            </div>
+            <p>간단한 소개 문구.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">자주 묻는 질문</h2>
+          <p class="section-desc">문의 전에 확인해보세요.</p>
+        </div>
+        <details>
+          <summary>라이선스는 무엇인가요?</summary>
+          <p>MIT / Apache-2.0 / Proprietary 등 프로젝트 성격에 맞게 표기하세요.</p>
+        </details>
+        <details>
+          <summary>기여(Contribute)는 어떻게 하나요?</summary>
+          <p>CONTRIBUTING.md와 이슈·PR 템플릿을 참고하도록 안내하세요.</p>
+        </details>
+        <details>
+          <summary>로드맵은 어디서 볼 수 있나요?</summary>
+          <p>GitHub Projects, Notion 보드 등 공개 링크를 연결하세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">문의</h2>
+          <p class="section-desc">이메일 또는 이슈 트래커를 통해 제안/버그를 남겨주세요.</p>
+        </div>
+        <div class="row">
+          <a class="btn" href="mailto:hello@example.com">이메일 보내기</a>
+          <a class="btn btn--ghost" href="https://github.com/your-username/human-like-sweeping-task/issues" target="_blank" rel="noreferrer">이슈 남기기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="row">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <strong>Human-like Sweeping Task</strong>
+      </div>
+      <div>© <span id="year"></span> Human-like Sweeping Task. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // 연도 자동 표기
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 모바일 네비 토글
+    const navToggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    navToggle?.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.classList.toggle('hide');
+    });
+
+    // 스무스 스크롤
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!mobileNav.classList.contains('hide')) mobileNav.classList.add('hide');
+      });
+    });
+
+    // 테마 토글 (localStorage 저장)
+    const themeBtn = document.getElementById('themeToggle');
+    const THEME_KEY = 'project-theme';
+    const setTheme = (mode) => {
+      document.documentElement.dataset.theme = mode;
+      themeBtn?.setAttribute('aria-pressed', mode === 'dark');
+    };
+    const initTheme = () => {
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(saved || (prefersDark ? 'dark' : 'light'));
+    };
+    themeBtn?.addEventListener('click', () => {
+      const next = (document.documentElement.dataset.theme === 'dark') ? 'light' : 'dark';
+      setTheme(next);
+      localStorage.setItem(THEME_KEY, next);
+    });
+    initTheme();
+  </script>
+
+  <!-- JSON-LD (원하면 수정) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Human-like Sweeping Task",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "프로젝트 한 줄 소개",
+    "url": "https://example.com",
+    "image": "https://example.com/og-image.png",
+    "author": { "@type": "Organization", "name": "Your Team" }
+  }
+  </script>
+</body>
+</html>
